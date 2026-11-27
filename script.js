@@ -142,7 +142,7 @@ let submissions = null;
 let selectedBook = null;
 let dataReady = false; 
 
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxj9cQvMaAFQ2BALDGdvXO8QH_7y-OpFa8ECkC9dQbsLEefnWZOC8Wf4XLEthyDmF0H/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4bQNquMX8vaMBp16VO2Zh8M9sLpNjk2RGxa_LFFNcjchovXBH6ECmY3RKP-ZbFpRa/exec';
 
 // 平面圖網址設定
 const MAP_IMAGES = {
