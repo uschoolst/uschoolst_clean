@@ -311,7 +311,7 @@ function render(){
 
   if(!inspectorData){
     document.getElementById('who-box').innerHTML =
-      '<div class="empty-hint">本週清潔工名單尚未公布，請稍後再試（通常每週一凌晨會自動產生並寄信通知）。</div>';
+      '<div class="empty-hint">本週清潔工名單尚未公布，請稍後再試。</div>';
     document.getElementById('roster-strip').innerHTML = '';
     document.getElementById('floors').innerHTML = '';
     document.getElementById('submit-area').innerHTML = '';
