@@ -146,10 +146,10 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4bQNquMX8vaMB
 
 // 平面圖網址設定
 const MAP_IMAGES = {
-  '馭風書院': 'https://i.meee.com.tw/kkoz18z.webp',
-  '矽晶書院': 'https://i.meee.com.tw/tBAkUG7.png',
-  '曦華書院': 'https://i.meee.com.tw/mFPz7qQ.png',
-  '靛織書院': 'https://i.meee.com.tw/wGjdUUh.png'
+  '馭風書院': 'https://i.meee.com.tw/DYjqEpQ.png',
+  '矽晶書院': 'https://i.meee.com.tw/olh98ai.png',
+  '曦華書院': 'https://i.meee.com.tw/hlo9h7n.png',
+  '靛織書院': 'https://i.meee.com.tw/baFFgmx.png'
 };
 
 // 開啟對應書院平面圖
