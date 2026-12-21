@@ -8,6 +8,30 @@ const BOOK_COLOR = {
   '靛織書院':'var(--book-indigo)'
 };
 
+
+function parseLabelParts(label){
+  const idxDot = label.lastIndexOf('・');
+  const idxDash = label.lastIndexOf(' - ');
+  let sepIdx = -1, sepLen = 0;
+  if(idxDot > idxDash){ sepIdx = idxDot; sepLen = 1; }
+  else if(idxDash > -1){ sepIdx = idxDash; sepLen = 3; }
+  if(sepIdx === -1) return { place: label, names: [] };
+  return {
+    place: label.slice(0, sepIdx).trim(),
+    names: label.slice(sepIdx + sepLen).trim().split('、').map(s=>s.trim()).filter(Boolean)
+  };
+}
+function nameTagsHTML(names){
+  return names.map(n=>`<span class="name-tag">${n}</span>`).join('');
+}
+function bookTagHTML(book){
+  if (book === '曦華書院')
+  {
+      return `<span class="book-tag-bla mini" style="background:${BOOK_COLOR[book]}"><span class="swatch"></span>${book}</span>`;
+  }
+  return `<span class="book-tag mini" style="background:${BOOK_COLOR[book]}"><span class="swatch"></span>${book}</span>`;
+}
+
 const DEFAULT_TASKS = {
   '1F': [
     // --- 曦華書院 負責區域 ---
@@ -66,10 +90,10 @@ const DEFAULT_TASKS = {
     { label: '矽晶 湛淵（一、三、五）・葉明誠', book: '矽晶書院' },
     { label: '矽晶 花曜（一、三、五）・陳品築', book: '矽晶書院' },
     { label: '矽晶 教室外窗溝 - 邱子彧', book: '矽晶書院' },
-    { label: '矽晶 男廁Ａ・黃建碩', book: '矽晶書院' },
-    { label: '矽晶 女廁Ａ・葉沛霓', book: '矽晶書院' },
-    { label: '矽晶 男廁Ｂ・呂聿平', book: '矽晶書院' },
-    { label: '矽晶 女廁Ｂ・廖品芊', book: '矽晶書院' },
+    { label: '馭風 男廁Ａ・黃建碩', book: '馭風書院' },
+    { label: '馭風 女廁Ａ・葉沛霓', book: '馭風書院' },
+    { label: '馭風 男廁Ｂ・呂聿平', book: '馭風書院' },
+    { label: '馭風 女廁Ｂ・廖品芊', book: '馭風書院' },
     { label: '矽晶 花圃、收垃圾＋無障礙廁所・鄭元皓', book: '矽晶書院' },
     { label: '矽晶 PBL 研創（二、四）・蔡宜芹、田芯、葉明誠', book: '矽晶書院' },
     { label: '矽晶 校園管家・林沅飛', book: '矽晶書院' },
@@ -124,7 +148,7 @@ let dataReady = false;
 //! ------------------------------------------------------------------------------------------------
 //! ------------------------------------------------------------------------------------------------
 //! ------------------------------------------------------------------------------------------------
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyphafoIbpLi8gQ8BK0EOEM0IQCeUYYLnUTJHoe8A15Xg0iFFLA3mxNJMu1t6bwJgQz/exec'
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyphafoIbpLi8gQ8BK0EOEM0IQCeUYYLnUTJHoe8A15Xg0iFFLA3mxNJMu1t6bwJgQz/exec';
 
 // 平面圖網址設定
 const MAP_IMAGES = {
@@ -365,8 +389,9 @@ function render(){
           const v = checklistData[taskId(floor,item.label)] || '';
           const levelClass = v ? 'level-'+v : '';
           const triggerLabel = v ? RATING_LABEL[v] : '尚未檢查';
+          const parts = parseLabelParts(item.label);
           return `<div class="task-row ${levelClass}" data-floor="${floor}" data-label="${item.label}">
-            <div class="label">${item.label}</div>
+            <div class="label"><span class="label-tags-row"><span>${parts.place}</span>${nameTagsHTML(parts.names)}</span></div>
             <button class="rate-trigger" type="button">
               <span>${triggerLabel}</span>
               <span class="trigger-arrow"></span>
@@ -522,11 +547,12 @@ function renderPendingPlaces() {
               const statusColor = isBad ? 'var(--bad)' : 'var(--warn)';
               const bgColor = isBad ? 'rgba(178,59,59,0.08)' : 'rgba(184,134,11,0.08)';
 
+              const parts = parseLabelParts(item.label);
               return `
                 <div class="task-row" style="background:${bgColor}; border-left:4px solid ${statusColor}; margin-bottom:6px; padding:10px; border-radius:6px;">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
                     <div>
-                      <div class="label" style="font-weight:600;">${item.label}</div>
+                      <div class="label" style="font-weight:600;"><span class="label-tags-row">${bookTagHTML(item.book)}<span>${parts.place}</span>${nameTagsHTML(parts.names)}</span></div>
                       <div style="font-size:12px; color:var(--ink-soft); margin-top:2px;">
                         負責書院：${item.book} (${inspectorData[item.book] || '未定'})
                       </div>
@@ -608,6 +634,7 @@ async function renderWeeklyMatrix() {
             <tbody>
               ${tasksData[floor].map(item => {
                 const id = taskId(floor, item.label);
+                const parts = parseLabelParts(item.label);
 
                 const statusCols = pastDays.map(d => {
                   const dayData = latestKV['checklist:' + d.key] ? JSON.parse(latestKV['checklist:' + d.key]) : {};
@@ -629,7 +656,7 @@ async function renderWeeklyMatrix() {
 
                 return `
                   <tr style="border-bottom:1px solid var(--line);">
-                    <td style="text-align:left; padding:10px 6px; font-weight:500;">${item.label}</td>
+                    <td style="text-align:left; padding:10px 6px; font-weight:500;"><span class="label-tags-row">${bookTagHTML(item.book)}<span>${parts.place}</span>${nameTagsHTML(parts.names)}</span></td>
                     ${statusCols}
                   </tr>
                 `;
