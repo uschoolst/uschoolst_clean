@@ -364,7 +364,14 @@ function render(){
     totalTasks += items.length;
     passCount += doneCount;
     const pct = items.length ? Math.round(doneCount/items.length*100) : 0;
-
+    let classStyle = '';
+    if (selectedBook === '曦華書院') {
+      classStyle = 'book-tag-bla';
+    }
+    else
+    {
+      classStyle = 'book-tag';
+    }
     const card = document.createElement('div');
     card.className = 'floor';
 
@@ -374,7 +381,7 @@ function render(){
           <div class="floor-num">${floor}</div>
           <div class="floor-meta">
             <div class="tags">
-              <span class="book-tag" style="background:${BOOK_COLOR[selectedBook]}"><span class="swatch"></span>${selectedBook}</span>
+              <span class="${classStyle}" style="background:${BOOK_COLOR[selectedBook]}"><span class="swatch"></span>${selectedBook}</span>
             </div>
             <div class="progress-line"><strong>${doneCount}</strong> / ${items.length} 項達到合格以上</div>
           </div>
