@@ -148,7 +148,8 @@ let dataReady = false;
 //! ------------------------------------------------------------------------------------------------
 //! ------------------------------------------------------------------------------------------------
 //! ------------------------------------------------------------------------------------------------
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzbfCNj5qU-p7YQelZrjcgbmK1_YMganYjlG3s5p2NaYfTDU9YeSmuY_PVtSEoXKL8W/exec"
+
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzYFUkxDARCIYXx6LI2fBNJx5JSkuRmPxqwBRwQnPweE9IaIe8h9MBsIepd5apXP4cx/exec"
 
 // 平面圖網址設定
 const MAP_IMAGES = {
